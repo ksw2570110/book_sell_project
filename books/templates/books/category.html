@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Book Hub:online book store{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">📚 Book Catalog</h1>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <form method="GET" action="{% url 'book_list' %}" class="row g-3 align-items-center">
+            
+            <div class="col-md-4">
+                <input type="text" name="q" class="form-control" placeholder="Search by Title, Author, or ISBN" value="{{ search_query }}">
+            </div>
+            
+            <div class="col-md-4">
+                <select name="category" class="form-select">
+                    <option value="">-- All Categories --</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}" {% if category.id|stringformat:"i" == selected_category %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+            </div>
+            
+            {% if user.is_superuser %}
+            <div class="col-md-2">
+                <a href="{% url 'add_book' %}" class="btn btn-success w-100">Add New Book</a>
+            </div>
+            {% endif %}
+            
+        </form>
+    </div>
+</div>
+
+<hr>
+
+<div class="row">
+    {% for book in books %}
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            {% if book.cover_image %}
+            <img src="{{ book.cover_image.url }}" class="card-img-top" alt="{{ book.title }} Cover" style="height: 250px; object-fit: cover;">
+            {% else %}
+            <div class="card-img-top bg-light text-center p-5" style="height: 250px;">No Image</div>
+            {% endif %}
+
+            <div class="card-body">
+                <h4 class="card-title">{{ book.title }}</h4>
+                <p class="card-text text-muted">Author: **{{ book.author }}**</p>
+                <p class="card-text">Category: <span class="badge bg-secondary">{{ book.category.name }}</span></p>
+                <p class="card-text text-danger fw-bold">Price: ￥{{ book.price }}</p>
+                <p class="card-text text-success fw-bold">Stock: {{ book.stock_quantity }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'book_detail' book.pk %}" class="btn btn-outline-info btn-sm">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <p class="alert alert-warning">No books found matching your criteria.</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock content %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Book Hub:online book store{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">🛒 Your Shopping Cart</h1>
+
+{% if cart_items %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Remove</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart_items %}
+        <tr>
+            <td>...</td>
+            <td>¥{{ item.book.price|floatformat:0 }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>¥{{ item.get_total_price|floatformat:0 }}</td>
+            <td>...</td>
+        </tr>
+
+        <div class="text-end mt-4">
+            <h2>Subtotal: <span class="text-success fw-bold">¥{{ subtotal|floatformat:0 }}</span></h2>
+            <a href="{% url 'checkout' %}" class="btn btn-lg btn-primary mt-3">Proceed to Checkout</a>
+        </div>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<div class="alert alert-info">
+    Your cart is currently empty. <a href="{% url 'book_list' %}">Start browsing books here</a>.
+</div>
+{% endif %}
+{% endblock content %}

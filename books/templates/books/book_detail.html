@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ book.title }} Details{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-md-5">
+        {% if book.cover_image %}
+        <img src="{{ book.cover_image.url }}" class="img-fluid rounded shadow-sm" alt="{{ book.title }} Cover">
+        {% else %}
+        <div class="bg-light text-center p-5 rounded border" style="height: 400px; line-height: 300px;">
+            No Image Available
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-7">
+        <h1 class="display-5 fw-bold">{{ book.title }}</h1>
+        <p class="lead text-muted">Author: **{{ book.author }}**</p>
+        
+        <h2 class="text-primary fw-bolder my-4">￥{{ book.price }}</h2>
+        
+        <hr>
+        
+        <table class="table table-striped table-borderless">
+            <tbody>
+                <tr>
+                    <th>Category</th>
+                    <td><span class="badge bg-secondary">{{ book.category.name }}</span></td>
+                </tr>
+                <tr>
+                    <th>ISBN</th>
+                    <td>{{ book.isbn }}</td>
+                </tr>
+                <tr>
+                    <th>Current Stock</th>
+                    <td class="fw-bold {% if book.stock_quantity > 0 %}text-success{% else %}text-danger{% endif %}">
+                        {% if book.stock_quantity > 0 %}
+                            {{ book.stock_quantity }} Available
+                        {% else %}
+                            Out of Stock
+                        {% endif %}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="mt-4">
+            <form method="POST" action="{% url 'add_to_cart' book.id %}" class="d-flex align-items-center">
+                {% csrf_token %}
+                
+                <label for="quantity-input" class="me-2">Quantity:</label>
+                <input type="number" 
+                       name="quantity" 
+                       id="quantity-input"
+                       value="1" 
+                       min="1" 
+                       max="{{ book.stock_quantity }}" 
+                       class="form-control me-3" 
+                       style="width: 100px;"
+                       {% if book.stock_quantity <= 0 %}disabled{% endif %}>
+                
+                {% if book.stock_quantity > 0 %}
+                    <button type="submit" class="btn btn-lg btn-success">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                {% else %}
+                    <button type="button" class="btn btn-lg btn-danger" disabled>Out of Stock</button>
+                {% endif %}
+            </form>
+            {% if user.is_superuser %}
+            <a href="{% url 'edit_book' book.pk %}" class="btn btn-warning mt-3">Edit Book Details</a>
+            {% endif %}
+
+            <a href="{% url 'book_list' %}" class="btn btn-secondary mt-3 ms-2">Back to Catalog</a>
+        </div>
+    </div>
+</div>
+{% endblock content %}

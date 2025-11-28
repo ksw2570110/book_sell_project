@@ -1,0 +1,12 @@
+{% extends "books/book_catalog_base.html" %} 
+{% block catalog_title %}All Books in Stock{% endblock %}
+
+{% block catalog_content %}
+<h1>All Books</h1>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for book in books %}
+        {% empty %}
+        <p>No books found.</p>
+    {% endfor %}
+</div>
+{% endblock catalog_content %}

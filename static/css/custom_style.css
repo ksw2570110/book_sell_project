@@ -1,0 +1,91 @@
+/* custom_style.css */
+
+/* --- 1. General Body and Typography --- */
+body {
+    background-color: #f7f9fc; /* Light background for a clean look */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- 2. Navbar Styling --- */
+.navbar {
+    border-bottom: 3px solid #007bff; /* Primary color border */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff !important;
+}
+
+/* Custom Cart Icon Badge color and position */
+.nav-item .badge {
+    position: absolute;
+    top: 5px;
+    right: -5px;
+    font-size: 0.75rem;
+    padding: 4px 7px;
+    border-radius: 50%;
+    border: 2px solid #343a40; /* Dark background color of navbar */
+}
+
+/* --- 3. Card Styling (Book List) --- */
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Slight lift on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); /* Enhanced shadow */
+}
+
+.card-img-top {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    height: 250px; /* Consistent height for all images/placeholders */
+    object-fit: cover;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+    min-height: 50px; /* Ensure titles have consistent space */
+}
+
+.card-footer {
+    background-color: #fff;
+    border-top: none;
+}
+
+/* --- 4. Form and Button Enhancements --- */
+
+/* Primary button style */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+}
+
+/* Login/Form Card */
+.card-title.text-center {
+    color: #007bff;
+    font-weight: 700;
+}
+
+/* --- 5. Custom Price Tag (Yen) --- */
+.text-primary.fw-bolder {
+    font-size: 1.8rem;
+    color: #dc3545 !important; /* Use red/danger color for price emphasis */
+}
+
+/* Order History Status Badges */
+.badge.bg-warning {
+    color: #495057 !important; /* Make sure text is visible on yellow background */
+}
